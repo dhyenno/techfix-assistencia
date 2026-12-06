@@ -28,7 +28,10 @@
             <p>Bem-vindo ao TechFix!</p>
           </div>
 
-          <button id="novoCliente">+ Novo Cliente</button>
+          <div>
+            <button id="novoCliente">+ Novo Cliente</button>
+            <button id="novoEquipamento">+ Novo Equipamento</button>
+          </div>
         </header>
 
         <section class="cards">
@@ -39,7 +42,7 @@
 
           <div class="card">
             <h3>Equipamentos</h3>
-            <p>0</p>
+            <p id="totalEquipamentos">0</p>
           </div>
 
           <div class="card">
@@ -66,8 +69,26 @@
                   <th>Ação</th>
                 </tr>
               </thead>
-
               <tbody id="listaClientes"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="content">
+          <h2>Equipamentos cadastrados</h2>
+
+          <div class="tabela-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cliente</th>
+                  <th>Tipo</th>
+                  <th>Marca/Modelo</th>
+                  <th>Defeito</th>
+                  <th>Ação</th>
+                </tr>
+              </thead>
+              <tbody id="listaEquipamentos"></tbody>
             </table>
           </div>
         </section>
@@ -110,8 +131,39 @@
           </form>
         </div>
       </div>
+
+      <div class="modal" id="modalEquipamento">
+        <div class="modal-content">
+          <h2>Novo Equipamento</h2>
+
+          <form id="formEquipamento">
+            <label for="clienteEquipamento">Cliente</label>
+            <select id="clienteEquipamento" required></select>
+
+            <label for="tipoEquipamento">Tipo</label>
+            <input
+              type="text"
+              id="tipoEquipamento"
+              placeholder="Celular, notebook, TV..."
+              required
+            />
+
+            <label for="modeloEquipamento">Marca e modelo</label>
+            <input type="text" id="modeloEquipamento" required />
+
+            <label for="defeitoEquipamento">Defeito relatado</label>
+            <input type="text" id="defeitoEquipamento" required />
+
+            <div class="modal-buttons">
+              <button type="button" id="fecharEquipamento">Cancelar</button>
+              <button type="submit">Salvar Equipamento</button>
+            </div>
+          </form>
+        </div>
+      </div>
     </div>
 
     <script src="script.js"></script>
+    <script src="equipamentos.js"></script>
   </body>
 </html>

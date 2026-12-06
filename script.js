@@ -8,13 +8,11 @@ const listaClientes = document.getElementById("listaClientes");
 
 let clientes = JSON.parse(localStorage.getItem("clientes")) || [];
 
-// ABRIR MODAL
+// ABRIR E FECHAR MODAL
 
 botaoNovoCliente.addEventListener("click", () => {
   modalCliente.style.display = "flex";
 });
-
-// FECHAR MODAL
 
 fecharModal.addEventListener("click", () => {
   modalCliente.style.display = "none";
@@ -25,21 +23,14 @@ fecharModal.addEventListener("click", () => {
 formCliente.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  const nome = document.getElementById("nomeCliente").value.trim();
-  const telefone = document.getElementById("telefoneCliente").value.trim();
-  const email = document.getElementById("emailCliente").value.trim();
-
-  const novoCliente = {
+  clientes.push({
     id: Date.now(),
-    nome,
-    telefone,
-    email,
-  };
-
-  clientes.push(novoCliente);
+    nome: document.getElementById("nomeCliente").value.trim(),
+    telefone: document.getElementById("telefoneCliente").value.trim(),
+    email: document.getElementById("emailCliente").value.trim(),
+  });
 
   localStorage.setItem("clientes", JSON.stringify(clientes));
-
   renderizarClientes();
 
   formCliente.reset();
@@ -50,12 +41,11 @@ formCliente.addEventListener("submit", (event) => {
 
 function renderizarClientes() {
   listaClientes.innerHTML = "";
-
-  // Atualizar total de clientes
   document.getElementById("totalClientes").textContent = clientes.length;
 
   clientes.forEach((cliente) => {
     const linha = document.createElement("tr");
+
     [cliente.nome, cliente.telefone, cliente.email].forEach((valor) => {
       const coluna = document.createElement("td");
       coluna.textContent = valor;
@@ -64,17 +54,12 @@ function renderizarClientes() {
 
     const colunaAcao = document.createElement("td");
     const botaoExcluir = document.createElement("button");
-
     botaoExcluir.textContent = "Excluir";
     botaoExcluir.classList.add("btn-excluir");
-
-    botaoExcluir.addEventListener("click", () => {
-      excluirCliente(cliente.id);
-    });
+    botaoExcluir.addEventListener("click", () => excluirCliente(cliente.id));
 
     colunaAcao.appendChild(botaoExcluir);
     linha.appendChild(colunaAcao);
-
     listaClientes.appendChild(linha);
   });
 }
@@ -82,11 +67,16 @@ function renderizarClientes() {
 // EXCLUIR CLIENTE
 
 function excluirCliente(id) {
+  // "equipamentos" vem do arquivo equipamentos.js
+  if (equipamentos.some((e) => e.clienteId === id)) {
+    alert("Este cliente tem equipamentos. Exclua-os primeiro.");
+    return;
+  }
+
   if (!confirm("Tem certeza que deseja excluir este cliente?")) return;
+
   clientes = clientes.filter((cliente) => cliente.id !== id);
-
   localStorage.setItem("clientes", JSON.stringify(clientes));
-
   renderizarClientes();
 }
 
