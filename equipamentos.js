@@ -72,6 +72,12 @@ function renderizarEquipamentos() {
     botao.textContent = "Excluir";
     botao.classList.add("btn-excluir");
     botao.addEventListener("click", () => {
+      // "ordens" vem do arquivo ordens.js
+      if (ordens.some((o) => o.equipamentoId === item.id)) {
+        alert("Este equipamento tem ordens de serviço. Exclua-as primeiro.");
+        return;
+      }
+
       if (!confirm("Excluir este equipamento?")) return;
       equipamentos = equipamentos.filter((e) => e.id !== item.id);
       salvarEquipamentos();

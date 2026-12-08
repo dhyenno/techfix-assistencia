@@ -356,3 +356,23 @@ section.content {
 #listaEquipamentos td {
   padding: 15px;
 }
+/* ORDENS DE SERVIÇO */
+
+#novaOrdem {
+  background: #0ea5e9;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.status-select {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #fff;
+  cursor: pointer;
+}
